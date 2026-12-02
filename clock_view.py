@@ -94,24 +94,44 @@ def _events(csv_path: str, run_start_sec: float) -> list[dict]:
             sec += 24 * 3600
         return round((sec - run_start_sec) / 60, 2)
 
+    def episodes(a):
+        """All (start, end) pairs: recurrent faults list many episodes."""
+        b, e = a.get("hasBeginning"), a.get("hasEnd")
+        b = b if isinstance(b, list) else [b]
+        e = e if isinstance(e, list) else [e]
+        out = []
+        for x, y in zip(b, e):
+            s0, e0 = to_min(x), to_min(y)
+            if s0 is not None and e0 is not None and e0 >= s0:
+                out.append([s0, e0])
+        return out
+
     events, seen = [], {}
     for a in anomalies:
         if not isinstance(a, dict):
             continue
-        key = (a.get("id"), str(_first(a.get("hasBeginning"))), str(_first(a.get("hasEnd"))))
-        if key in seen:                           # same event listed twice: merge sensors
-            seen[key]["sens"] = sorted(set(seen[key]["sens"]) | set(_sensors_of(a)))
+        if a.get("class") != "ConfirmedAnomaly":   # skip unconfirmed anomalies
+            continue
+        key = str(a.get("id"))                     # one fault = one id (listed once per sensor/valve)
+        eps = episodes(a)
+        if key in seen:                            # same fault listed again: merge sensors + episodes
+            ev = seen[key]
+            ev["sens"] = sorted(set(ev["sens"]) | set(_sensors_of(a)))
+            ev["eps"] = sorted({tuple(x) for x in ev["eps"] + eps})
+            ev["eps"] = [list(x) for x in ev["eps"]]
+            if ev["eps"]:
+                ev["s"], ev["e"] = ev["eps"][0][0], max(x[1] for x in ev["eps"])
             continue
         category = a.get("hasCategory")
-        category = str(category) if category else (
-            "unconfirmed" if a.get("class") == "Anomaly" else "unknown")
+        category = str(category) if category else "unknown"
         mode = a.get("PerturbationMode") or {}
         event = {
-            "id": str(a.get("id")),
+            "id": key,
             "cls": str(a.get("class")),
             "cat": category,
-            "s": to_min(a.get("hasBeginning")),
-            "e": to_min(a.get("hasEnd")),
+            "s": eps[0][0] if eps else None,
+            "e": max(x[1] for x in eps) if eps else None,
+            "eps": eps,
             "p": " ".join(str(a.get("Perturbation") or "No description").split()),
             "mode": str(mode.get("label", "")) if isinstance(mode, dict) else "",
             "sens": _sensors_of(a),
@@ -129,8 +149,19 @@ def _round(values) -> list:
     return [None if pd.isna(v) else float(f"{v:.4g}") for v in values]
 
 
+DATA_VERSION = 4   # bump when the data logic changes, so Streamlit rebuilds its cache
+
+
 @st.cache_data(show_spinner="Decoding the disturbance …")
+def _cached_clock_data(version: int) -> dict:
+    return _build_clock_data()
+
+
 def build_clock_data() -> dict:
+    return _cached_clock_data(DATA_VERSION)
+
+
+def _build_clock_data() -> dict:
     sensors = list(SENSORS)
     ops = {}
     for op in list_operating_points():

@@ -18,10 +18,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-app
 .crumbs button:hover{color:var(--ink);background:var(--line)}
 .crumbs .cur{color:var(--ink)}
 .crumbs .sep{color:var(--ink3);font-weight:400}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);justify-content:center;align-items:center;white-space:nowrap}
+.legend{display:flex;gap:22px;font-size:15px;font-weight:700;color:var(--ink);justify-content:center;align-items:center;white-space:nowrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 svg{display:block;width:100%;height:100%}
 svg text{fill:var(--ink2);font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .axis path,.axis line{stroke:var(--line2)}.axis text{fill:var(--ink3);font-size:12px}
 .hit{cursor:pointer}
 .tip{position:fixed;pointer-events:none;background:var(--face);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.14);max-width:300px;display:none;z-index:9;color:var(--ink)}
@@ -42,7 +43,7 @@ svg text{fill:var(--ink2);font-size:13px}
 
 .ctrl{display:none;gap:8px;align-items:center}
 .stage-wrap{position:relative}
-#bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;transition:opacity .8s;pointer-events:none;z-index:0}
+#bg{display:none !important;position:absolute;inset:0;width:100%;height:100%;opacity:.55;transition:opacity .8s;pointer-events:none;z-index:0}
 #v{position:relative;z-index:1;width:100%;height:100%}
 .capbar{position:relative;height:30px;display:flex;justify-content:center;align-items:center;margin:0 0 2px}
 .capbar .legend{transition:opacity .4s}.capbar:has(.cap.show) .legend{opacity:0}
@@ -58,7 +59,7 @@ svg text{fill:var(--ink2);font-size:13px}
 <div class="wrap">
   <div class="top">
     <div class="crumbs" id="crumbs"></div>
-    <div class="btns"><button class="pill" id="storyBtn">▶ Play</button><button class="pill" id="stopBtn" style="display:none">■ Stop</button></div>
+    <div class="btns"><button class="pill" id="storyBtn" style="display:none">▶ Play</button><button class="pill" id="stopBtn" style="display:none">■ Stop</button></div>
   </div>
   <div class="capbar"><div class="legend" id="legend"></div><div class="cap" id="cap"></div></div>
   <div class="stage-wrap"><svg id="bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -91,7 +92,7 @@ svg text{fill:var(--ink2);font-size:13px}
 </g>
 <g font-family="system-ui,sans-serif"><g id="gauge-T705"><line x1="440" y1="110" x2="458" y2="110" stroke="#d08a00" stroke-width="2"/><circle cx="458" cy="110" r="9" fill="#ffffff" stroke="#d08a00" stroke-width="2.5"/><line x1="458" y1="110" x2="462" y2="104" stroke="#d08a00" stroke-width="2" stroke-linecap="round"/><circle cx="458" cy="110" r="1.8" fill="#d08a00"/><text x="458" y="95" text-anchor="middle" fill="#d08a00" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">T705</text></g><g id="gauge-T712"><line x1="440" y1="270" x2="458" y2="270" stroke="#d08a00" stroke-width="2"/><circle cx="458" cy="270" r="9" fill="#ffffff" stroke="#d08a00" stroke-width="2.5"/><line x1="458" y1="270" x2="462" y2="264" stroke="#d08a00" stroke-width="2" stroke-linecap="round"/><circle cx="458" cy="270" r="1.8" fill="#d08a00"/><text x="472" y="274" text-anchor="start" fill="#d08a00" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">T712</text></g><g id="gauge-T711"><line x1="440" y1="440" x2="458" y2="440" stroke="#d08a00" stroke-width="2"/><circle cx="458" cy="440" r="9" fill="#ffffff" stroke="#d08a00" stroke-width="2.5"/><line x1="458" y1="440" x2="462" y2="434" stroke="#d08a00" stroke-width="2" stroke-linecap="round"/><circle cx="458" cy="440" r="1.8" fill="#d08a00"/><text x="472" y="444" text-anchor="start" fill="#d08a00" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">T711</text></g><g id="gauge-T709"><line x1="440" y1="605" x2="458" y2="605" stroke="#d08a00" stroke-width="2"/><circle cx="458" cy="605" r="9" fill="#ffffff" stroke="#d08a00" stroke-width="2.5"/><line x1="458" y1="605" x2="462" y2="599" stroke="#d08a00" stroke-width="2" stroke-linecap="round"/><circle cx="458" cy="605" r="1.8" fill="#d08a00"/><text x="458" y="630" text-anchor="middle" fill="#d08a00" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">T709</text></g><g id="gauge-PDI701"><circle cx="352" cy="355" r="9" fill="#ffffff" stroke="#6250d6" stroke-width="2.5"/><line x1="352" y1="355" x2="356" y2="349" stroke="#6250d6" stroke-width="2" stroke-linecap="round"/><circle cx="352" cy="355" r="1.8" fill="#6250d6"/><text x="340" y="359" text-anchor="end" fill="#6250d6" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">PDI701</text></g><g id="gauge-FT704"><circle cx="750" cy="175" r="9" fill="#ffffff" stroke="#2a78d6" stroke-width="2.5"/><line x1="750" y1="175" x2="754" y2="169" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="750" cy="175" r="1.8" fill="#2a78d6"/><text x="750" y="159" text-anchor="middle" fill="#2a78d6" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">FT704</text></g><g id="gauge-PY23"><line x1="840" y1="150" x2="858" y2="150" stroke="#6250d6" stroke-width="2"/><circle cx="858" cy="150" r="9" fill="#ffffff" stroke="#6250d6" stroke-width="2.5"/><line x1="858" y1="150" x2="862" y2="144" stroke="#6250d6" stroke-width="2" stroke-linecap="round"/><circle cx="858" cy="150" r="1.8" fill="#6250d6"/><text x="858" y="135" text-anchor="middle" fill="#6250d6" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">PY23</text></g><g id="gauge-FT703"><circle cx="800" cy="262" r="9" fill="#ffffff" stroke="#2a78d6" stroke-width="2.5"/><line x1="800" y1="262" x2="804" y2="256" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="800" cy="262" r="1.8" fill="#2a78d6"/><text x="814" y="266" text-anchor="start" fill="#2a78d6" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">FT703</text></g><g id="gauge-PDI702"><line x1="835" y1="375" x2="853" y2="375" stroke="#6250d6" stroke-width="2"/><circle cx="853" cy="375" r="9" fill="#ffffff" stroke="#6250d6" stroke-width="2.5"/><line x1="853" y1="375" x2="857" y2="369" stroke="#6250d6" stroke-width="2" stroke-linecap="round"/><circle cx="853" cy="375" r="1.8" fill="#6250d6"/><text x="867" y="379" text-anchor="start" fill="#6250d6" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">PDI702</text></g><g id="gauge-FYI702"><circle cx="758" cy="41" r="9" fill="#ffffff" stroke="#2a78d6" stroke-width="2.5"/><line x1="758" y1="41" x2="762" y2="35" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="758" cy="41" r="1.8" fill="#2a78d6"/><text x="806" y="46" text-anchor="start" fill="#2a78d6" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">FYI702</text></g><g id="gauge-T703"><line x1="490" y1="663" x2="510" y2="663" stroke="#d08a00" stroke-width="2"/><circle cx="510" cy="663" r="9" fill="#ffffff" stroke="#d08a00" stroke-width="2.5"/><line x1="510" y1="663" x2="514" y2="657" stroke="#d08a00" stroke-width="2" stroke-linecap="round"/><circle cx="510" cy="663" r="1.8" fill="#d08a00"/><text x="524" y="667" text-anchor="start" fill="#d08a00" font-size="12.5" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">T703</text></g></g></svg><svg id="v" viewBox="0 0 1200 700" role="img" aria-label="Decoding the Disturbance: understanding anomalies in batch distillation, normal versus anomalous runs"></svg></div>
   <div class="hintbar" id="hint"></div>
-  <div class="foot">Unrest = highest sensor deviation from its own 10-min median, scaled so 1 = worst moment of the normal run. Data: Batch Distillation Dataset (Arweiler et al., 2026).</div>
+  <div class="foot">Data: Batch Distillation Dataset (Arweiler et al., 2026).</div>
 </div>
 <div class="tip" id="tip"></div>
 <script>
@@ -113,8 +114,9 @@ function radialHeat(){let d=svg.select('defs');if(d.empty())d=svg.insert('defs',
   [[R0/R3,'--h0'],[(R0+3)/R3,'--h1'],[(R0+3+SP)/R3,'--h2'],[1,'--h3']].forEach(([o,c])=>g.append('stop').attr('offset',o).attr('stop-color',css(c)));return'url(#rheat)'}
 const VW=1200,VH=700,TAU=Math.PI*2;
 const svg=d3.select('#v'),tip=d3.select('#tip');
-const R0=64,UMAX=3,SP=19,rU=u=>R0+2+Math.max(0,Math.min(UMAX,u)-1)*SP,ARC0=R0+2+(UMAX-1)*SP+8,AROW=8;
-const BIG={x:330,y:372,k:2.1};const P={x0:720,x1:1165};
+const R0=64,UMAX=3,SP=17,rU=u=>R0+2+Math.max(0,Math.min(UMAX,u)-1)*SP,ARC0=R0+2+(UMAX-1)*SP+8,AROW=16;
+const BIG={x:330,y:366,k:2.5};const P={x0:720,x1:1165};
+let TMO={},ROWS=1,FACE=140;const setTM=op=>{if(TMO[op])TM=TMO[op]};const tstep=()=>TM<=100?15:TM<=180?30:30;
 let D,S,TM,UN={},state={level:0,op:null,ev:null,sensor:null},busy=false;
 
 function showTip(h,e){tip.html(h).style('display','block');const w=tip.node().offsetWidth,hh=tip.node().offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-6)x=e.clientX-w-14;if(y+hh>innerHeight-6)y=e.clientY-hh-14;tip.style('left',x+'px').style('top',y+'px')}
@@ -127,21 +129,27 @@ function packRows(list){const rows=[];list.slice().sort((a,b)=>(b.e-b.s)-(a.e-a.
 const ang=t=>t/TM*TAU;
 const OUT={};function pctOut(op){if(OUT[op])return OUT[op];const R=D.ops[op],f=(arr,b)=>{const v=arr.filter(x=>x!=null);return v.length?v.filter(x=>x<b[0]||x>b[1]).length/v.length:0};
   const per=S.map(s=>({s,a:f(R.raw[s],R.band[s]),n:f(R.rawn[s],R.band[s])}));return OUT[op]={per,a:d3.mean(per,d=>d.a),n:d3.mean(per,d=>d.n)}}
-const UNN={};
+const UNN={},FR={};
+function fname(e){const p=(e.p||'').toLowerCase();let n=p.includes('nitrogen')?'N₂ injection':p.includes('withdrawal of a sample')?'Sample taken':p.includes('improperly sealed')?'Leaky valve':p.includes('air ingress')?'Air leak':p.includes('heater')?'Heater cut':p.includes('thermostat')||p.includes('cooling')?'Cooling off':'Fault';
+  return e.cat==='permanent'?n+' (whole run)':n}
+const frCol=f=>f<=0?'#e9e6de':d3.interpolateRgb('#f6c4c1','#b01f1d')(Math.min(1,f/0.6));
 let GMO=null;function gMaxOut(){return GMO??=Math.max(.05,d3.max(Object.keys(D.ops),o=>pctOut(o).a))}
 const pol=(t,r)=>[Math.sin(ang(t))*r,-Math.cos(ang(t))*r];
 
 const EMBEDDED=/*__DATA__*/null;
 Promise.resolve(EMBEDDED).then(j=>{
   D=j;S=j.sensors;TM=Math.ceil(d3.max(Object.values(D.ops),o=>d3.max(o.t))/10)*10+10;
+  for(const op in D.ops){const R=D.ops[op];TMO[op]=Math.ceil(Math.max(d3.max(R.t),d3.max(R.tn))/5)*5;setTM(op);const l=packRows(evs(op));ROWS=Math.max(ROWS,l.length?d3.max(l,e=>e.row)+1:1)}
+  FACE=ARC0+AROW*ROWS+19;BIG.k=Math.min(2.5,330/(FACE+20));
   for(const op in D.ops){const R=D.ops[op],u=R.t.map((_,i)=>d3.max(S,s=>R.dev[s][i]));UN[op]=u.map((v,i)=>d3.mean(u.slice(Math.max(0,i-3),i+4)));
-    const un=R.tn.map((_,i)=>d3.max(S,s=>R.devn[s][i]));UNN[op]=un.map((v,i)=>d3.mean(un.slice(Math.max(0,i-3),i+4)))}
-  d3.select('#legend').html(`<span><i style="background:linear-gradient(90deg,var(--h1),var(--h2),var(--h3));border-radius:2px;width:22px"></i>unrest</span><span style="color:var(--line2)">|</span>`+TYPES.map(([k,n])=>`<span><i style="background:var(--t-${k});border-radius:2px"></i>${n}</span>`).join('')+`<span style="color:var(--line2)">|</span><span style="font-weight:700;color:var(--norm)"><i style="background:var(--norm)"></i>normal run</span><span style="font-weight:700;color:var(--anom)"><i style="background:var(--anom)"></i>anomalous run</span>`);
+    const un=R.tn.map((_,i)=>d3.max(S,s=>R.devn[s][i]));UNN[op]=un.map((v,i)=>d3.mean(un.slice(Math.max(0,i-3),i+4)));
+    FR[op]=R.t.map((_,i)=>{let n=0,c=0;S.forEach(s=>{const v=R.raw[s]&&R.raw[s][i];if(v!=null){c++;if(v<R.band[s][0]||v>R.band[s][1])n++}});return c?n/c:0})}
+  d3.select('#legend').html([['normal run','var(--norm)',1],['anomalous run','var(--anom)',2],['transient',cat('transient')],['recurrent',cat('recurrent')],['permanent',cat('permanent')]].map(([t,c,l])=>`<span style="color:${l===1?c:l===2?'var(--anom)':'var(--ink)'}"><i style="background:${c};width:${l===1?24:18}px;height:${l===1?4:10}px;border-radius:3px;vertical-align:${l===1?3:0}px"></i>${t}</span>`).join('<span style="color:var(--line2)">|</span>'.slice(0,0)));
   level0(true);
 });
 
 function crumbs(){
-  const c=[['◉ Overview',()=>level0()]];
+  const c=[['◉ Spotting the Outliers',()=>level0()]];
   if(state.op)c.push([state.op,()=>level1(state.op)]);
   if(state.ev)c.push([state.ev.sid,()=>level2(state.ev)]);
   if(state.sensor)c.push([state.sensor,null]);
@@ -150,45 +158,93 @@ function crumbs(){
     const last=i===c.length-1;el.append(last?'span':'button').attr('class',last?'cur':null).style('color',d[0]===state.op?opc(state.op):null).text(d[0]).on('click',last?null:()=>{if(!busy)d[1]()})});
   if(typeof setBtns==='function')setBtns();
   fitView();
-  {const L0=state.level===0;d3.select('#v').attr('viewBox',L0?`-160 0 1520 ${H0}`:'0 0 1200 700');d3.select('#bg').attr('viewBox',L0?`-160 ${-(H0-700)/2} 1520 ${H0}`:'0 0 1200 700');}
+  {const L0=state.level===0;d3.select('#v').attr('viewBox',L0?`0 0 1200 ${H0}`:'0 0 1200 700');}
   d3.select('#bg').style('opacity',[0.32,0.13,0.1,0.1][state.level]);
-  d3.select('#hint').text(['Click a clock','Click an anomaly arc or a sensor bar','Hover the lines to read every sensor',''][state.level]);
+  d3.select('#hint').text(['Click a clock to enlarge it','↻ Click or drag on the dial to move the clock hand · pick a fault (chips or arcs) · Open full view for details','Hover the lines to read every sensor',''][state.level]);
 }
 
 /* ---------- one clock, drawn at origin ---------- */
 function drawClock(g,op,{intro=false}={}){
-  const R=D.ops[op],u=UN[op],tEnd=d3.max(R.t);
-  g.append('circle').attr('class','face').attr('r',ARC0+AROW*4+6).attr('fill',opTint(op)).attr('fill-opacity',.74).attr('stroke',opc(op)).attr('stroke-opacity',.55).attr('stroke-width',1.6).attr('vector-effect','non-scaling-stroke');
+  setTM(op);const R=D.ops[op],u=UN[op],tEnd=d3.max(R.t);
+  g.append('circle').attr('class','face').attr('r',FACE+2).attr('fill','#fcfcfa').attr('stroke','none').attr('vector-effect','non-scaling-stroke');
+  g.append('circle').attr('r',FACE+5).attr('fill','none').attr('stroke',opc(op)).attr('stroke-opacity',.75).attr('stroke-width',1.5).attr('vector-effect','non-scaling-stroke');
   g.append('circle').attr('r',R0-1).attr('fill','#fff');
-  g.append('path').attr('d',d3.arc()({innerRadius:R0-1,outerRadius:R0,startAngle:0,endAngle:TAU})).attr('fill',css('--line2'));
-  for(let m=0;m<TM;m+=30){const [x1,y1]=pol(m,R0-4),[x2,y2]=pol(m,R0-(m%60?7:10));g.append('line').attr('x1',x1).attr('y1',y1).attr('x2',x2).attr('y2',y2).attr('stroke',css('--ink3')).attr('stroke-width',.8).attr('vector-effect','non-scaling-stroke')}
-  const area=d3.areaRadial().angle((d,i)=>ang(R.t[i])).innerRadius(R0).outerRadius(d=>rU(d)).curve(d3.curveMonotoneX);
-  const ap=g.append('path').attr('class','unrest').attr('fill',radialHeat()).attr('d',area(u));
+  const ap=g.append('g').attr('class','unrest'),f0=FR[op],rr=f=>R0+3+f*36;
+  {const tE=d3.max(R.t),bw=Math.max(1,TM/90),gap=.12*bw;
+   for(let b0=0;b0<tE;b0+=bw){const b1=Math.min(tE,b0+bw),[i0,i1]=rng(R.t,b0,b1),v=d3.mean(f0.slice(i0,i1+1))||0;if(v<=0)continue;
+     ap.append('path').attr('d',d3.arc()({innerRadius:rr(0),outerRadius:rr(v),startAngle:ang(b0+gap/2),endAngle:ang(b1-gap/2)})).attr('fill',css('--anom')).attr('opacity',.88)}}
+  const fn=R.tn.map((_,i)=>{let n=0,c=0;S.forEach(s=>{const v=R.rawn[s]&&R.rawn[s][i];if(v!=null){c++;if(v<R.band[s][0]||v>R.band[s][1])n++}});return c?n/c:0}),fns=fn.map((_,i)=>d3.mean(fn.slice(Math.max(0,i-5),i+6)));
+  ap.append('path').attr('d',d3.lineRadial().angle((d,i)=>ang(R.tn[i])).radius(d=>rr(d)).curve(d3.curveMonotoneX)(fns)).attr('fill','none').attr('stroke','#fff').attr('stroke-width',4).attr('vector-effect','non-scaling-stroke');
+  ap.append('path').attr('d',d3.lineRadial().angle((d,i)=>ang(R.tn[i])).radius(d=>rr(d)).curve(d3.curveMonotoneX)(fns)).attr('fill','none').attr('stroke',css('--norm')).attr('stroke-width',2).attr('vector-effect','non-scaling-stroke');
   const nEnd=d3.max(R.tn),rN=v=>R0-3-Math.max(0,Math.min(UMAX,v)-1)*8;
-  g.append('path').attr('d',d3.arc()({innerRadius:R0-6,outerRadius:R0-1,startAngle:0,endAngle:ang(nEnd)})).attr('fill',css('--norm'));
-  g.append('path').attr('d',d3.areaRadial().angle((d,i)=>ang(R.tn[i])).innerRadius(d=>rN(d)).outerRadius(R0-3).curve(d3.curveMonotoneX)(UNN[op])).attr('fill',css('--norm'));
-  const [ex,ey]=pol(tEnd,R0+6);g.append('circle').attr('cx',ex).attr('cy',ey).attr('r',2.2).attr('fill',css('--ink3'));
+  {const ax=g.append('g').attr('class','ovax'),st=tstep();
+   for(let m=0;m<TM;m+=15){const maj=m%st===0,mid=true,[x1,y1]=pol(m,FACE+2-(maj?6:mid?4:2.5)),[x2,y2]=pol(m,FACE+2);
+     ax.append('line').attr('x1',x1).attr('y1',y1).attr('x2',x2).attr('y2',y2).attr('stroke',css('--ink2')).attr('stroke-width',maj?1.2:.6).attr('vector-effect','non-scaling-stroke')}
+   for(let m=0;m<TM-st*.45;m+=st){const [lx,ly]=pol(m,FACE+12);
+     if(m){ax.append('text').attr('class','tl mono').attr('x',lx).attr('y',ly+3).attr('text-anchor','middle').style('font-size','8px').style('font-weight',600).style('fill',css('--ink3')).text(m)}
+     else{const [tx,ty]=pol(0,FACE+17);ax.append('text').attr('class','mono').attr('x',0).attr('y',ty+4).attr('text-anchor','middle').style('font-size','11.5px').style('font-weight',800).style('fill',css('--ink')).text('0 | '+TM+' min')}}
+   }
+  {const [hx,hy]=pol(tEnd,R0+1),[tx,ty]=pol(tEnd,FACE-2);
+   }
   const list=packRows(evs(op));
   const arc=d3.arc().cornerRadius(2);
-  const a=g.selectAll('path.ev').data(list).join('path').attr('class','ev').attr('fill',e=>cat(e.cat)).attr('opacity',e=>e.cat==='permanent'?.5:1);
-  const geom=(e,end)=>({innerRadius:ARC0+e.row*AROW,outerRadius:ARC0+e.row*AROW+AROW-2.5,startAngle:ang(e.s),endAngle:Math.max(ang(e.s)+0.03,ang(end))});
-  if(intro){a.attr('d',e=>arc(geom(e,e.s))).transition().delay(e=>300+e.s*6).duration(700).ease(d3.easeCubicOut).attrTween('d',e=>t=>arc(geom(e,e.s+(e.e-e.s)*t)));
+  list.filter(e=>e.cat==='transient').forEach(e=>{const tl=TM,aL=t=>t/tl*TAU;g.insert('path',':first-child').attr('class','evwedge').attr('d',d3.arc()({innerRadius:R0,outerRadius:ARC0+e.row*AROW+AROW,startAngle:aL(e.s),endAngle:Math.max(aL(e.s)+.03,aL(e.e))})).attr('fill',cat(e.cat)).attr('opacity',.1).style('pointer-events','none')});
+  g.select('circle.face').lower();
+  const a=g.selectAll('path.ev').data(list).join('path').attr('class','ev').attr('fill',e=>cat(e.cat)).attr('opacity',e=>e.cat==='permanent'?.6:1).attr('stroke',e=>d3.color(cat(e.cat)).darker(.9)).attr('stroke-width',1.2).attr('vector-effect','non-scaling-stroke').style('filter',e=>e.cat==='transient'?`drop-shadow(0 0 3px ${cat(e.cat)})`:null);
+  const tmL=TM,angL=t=>t/tmL*TAU;
+  const epD=e=>e.eps.map(([a0,b0])=>arc({innerRadius:ARC0+e.row*AROW,outerRadius:ARC0+e.row*AROW+AROW-2.5,startAngle:angL(a0),endAngle:Math.max(angL(a0)+.018,angL(b0))})).join('');
+  const geom=(e,end)=>({innerRadius:ARC0+e.row*AROW,outerRadius:ARC0+e.row*AROW+AROW-2.5,startAngle:angL(e.s),endAngle:Math.max(angL(e.s)+0.03,angL(end))});
+  if(intro){a.filter(e=>e.eps&&e.eps.length>1).attr('d',epD).attr('opacity',0).transition().delay(500).duration(600).attr('opacity',1);a.filter(e=>!(e.eps&&e.eps.length>1)).attr('d',e=>arc(geom(e,e.s))).transition().delay(e=>300+e.s*6).duration(700).ease(d3.easeCubicOut).attrTween('d',e=>t=>arc(geom(e,e.s+(e.e-e.s)*t)));
     ap.attr('transform','scale(0.6)').attr('opacity',0).transition().duration(900).ease(d3.easeBackOut).attr('transform','scale(1)').attr('opacity',1);}
-  else a.attr('d',e=>arc(geom(e,e.e)));
-  g.append('text').attr('class','oplabel').attr('text-anchor','middle').attr('y',-27).style('font-size','21px').style('font-weight',800).style('fill',opInk(op)).text(op);
-  const po=pctOut(op),gm=gMaxOut(),BW=72,bw=v=>Math.max(3,v/gm*BW);
-  const tw=g.append('g').attr('class','sublabel');
-  tw.append('text').attr('text-anchor','middle').attr('y',-13).style('font-size','8.5px').style('font-weight',600).style('fill',css('--ink3')).text('time outside ideal range');
-  [[po.n,-25,'--norm','normal',25],[po.a,23,'--anom','anomalous',33]].forEach(([v,cx,c,lb,by])=>{
-    tw.append('text').attr('x',cx).attr('y',7).attr('text-anchor','middle').style('font-size','18px').style('font-weight',800).style('fill',css(c)).text(Math.round(v*100)+'%');
-    tw.append('text').attr('x',cx).attr('y',18).attr('text-anchor','middle').style('font-size','9px').style('font-weight',700).style('fill',css(c)).text(lb);
-    const r=tw.append('rect').attr('x',-BW/2).attr('y',by).attr('height',5).attr('rx',2).attr('fill',css(c)).attr('width',0);
-    if(intro)r.transition().delay(700).duration(700).ease(d3.easeCubicOut).attr('width',bw(v));else r.attr('width',bw(v))});
-  tw.append('line').attr('x1',-BW/2).attr('x2',-BW/2).attr('y1',23).attr('y2',40).attr('stroke',css('--ink3')).attr('stroke-width',1);
+  else a.attr('d',e=>e.eps&&e.eps.length>1?epD(e):arc(geom(e,e.e)));
+  {const seen={},uid=op+Math.random().toString(36).slice(2,7),fs=11;
+   const placed=[];
+   list.slice().sort((x,y)=>x.s-y.s).forEach((e,n)=>{const nm=e.sid;if(seen[nm])return;seen[nm]=1;
+    let a=ang(e.cat==='permanent'?Math.min(e.e-10,e.s+14):(e.s+e.e)/2);const rr0=ARC0+e.row*AROW+AROW,half=(nm.length*fs*.66)/rr0/2+.03;
+    placed.forEach(q=>{if(Math.abs(q.r-rr0)<1&&Math.abs(a-q.a)<q.h+half)a=q.a+q.h+half});placed.push({a,h:half,r:rr0});
+    const out=ARC0+e.row*AROW+AROW-2.5,w=0.5,bottom=Math.cos(a)<-0.05;
+    const P=(t,r)=>`${(Math.sin(t)*r).toFixed(2)},${(-Math.cos(t)*r).toFixed(2)}`;
+    const d=bottom?`M${P(a+w,out+1.5+fs*.78)} A${out+1.5+fs*.78},${out+1.5+fs*.78} 0 0 0 ${P(a-w,out+1.5+fs*.78)}`:`M${P(a-w,out+1.8)} A${out+1.8},${out+1.8} 0 0 1 ${P(a+w,out+1.8)}`;
+    g.append('path').attr('id','lp'+uid+n).attr('d',d).attr('fill','none');
+    g.append('text').attr('class','evlab').style('font-size',fs+'px').style('font-weight',900).style('letter-spacing','.4px').style('fill',d3.color(cat(e.cat)).darker(.8)).style('paint-order','stroke').style('stroke','#fcfcfa').style('stroke-width',3.5)
+     .append('textPath').attr('href','#lp'+uid+n).attr('startOffset','50%').attr('text-anchor','middle').text(nm)})}
+  const po=pctOut(op),tw=g.append('g').attr('class','sublabel'),T=(x,y,t,fs,fw,c)=>tw.append('text').attr('x',x).attr('y',y).attr('text-anchor','middle').style('font-size',fs+'px').style('font-weight',fw).style('fill',c).text(t);
+  const P=Object.keys(D.ops).map(o=>({o,a:pctOut(o).a})).sort((a,b)=>b.a-a.a),badge=op===P[0].o?['▲ most disturbed','--anom']:op===P[P.length-1].o?['▼ calmest','--norm']:null;
+  if(badge){const bw=badge[0].length*3.6+10;tw.append('rect').attr('x',-bw/2).attr('y',-53).attr('width',bw).attr('height',11).attr('rx',5.5).attr('fill',css(badge[1]));T(0,-45.3,badge[0],6.5,800,'#fff')}
+  g.append('text').attr('class','oplabel').attr('text-anchor','middle').attr('y',-25).style('font-size','14px').style('font-weight',800).style('fill',opInk(op)).text(op);
+  T(0,-13,'time outside normal range',6.8,700,css('--ink3'));
+  tw.append('line').attr('x1',-3).attr('x2',-3).attr('y1',-5).attr('y2',22).attr('stroke',css('--line2'));
+  T(-26,10,Math.round(po.n*100)+'%',17,800,css('--norm'));T(-26,20,'normal run',6.3,800,css('--norm'));
+  T(25,12,Math.round(po.a*100)+'%',24,800,css('--anom'));T(25,20,'anomalous run',6.3,800,css('--anom'));
+  const per=po.per.slice().sort((a,b)=>b.a-a.a),nOff=per.filter(d=>d.a>.1).length,offL=per.filter(d=>d.a>.1);
+  T(0,35,nOff?`${nOff} of 11 sensors off normal`:'all 11 sensors normal',7.2,800,nOff?css('--ink2'):css('--norm')).append('title').text(offL.map(d=>`${d.s} (${PLANT[d.s]}): ${Math.round(d.a*100)}%`).join('\n')||'all sensors inside their normal range');
+  {const boxes=g.selectAll('text.evlab').nodes().map(n=>n.getBBox());
+   g.selectAll('text.tl').each(function(){const b=this.getBBox();if(boxes.some(o=>!(b.x>o.x+o.width+1||b.x+b.width<o.x-1||b.y>o.y+o.height||b.y+b.height<o.y)))d3.select(this).remove()})}
   return{list,arc,geom};
 }
 let H0=700,H0drawn=700;
-function clockPos(i){const cols=3,cw=VW/cols,ch=(H0-20)/2,face=ARC0+AROW*4+6;return{x:cw*(i%cols)+cw/2,y:ch*Math.floor(i/cols)+ch/2-2,k:Math.max(1,Math.min(1.16,(ch-28)/(2*face)))}}
+function facts(){
+  svg.selectAll('g.facts').remove();
+  const g=svg.append('g').attr('class','facts'),ops=Object.keys(D.ops),P=ops.map(o=>({o,...pctOut(o)})),all=ops.flatMap(o=>evs(o));
+  const worst=P.slice().sort((a,b)=>b.a-a.a)[0],calm=P.slice().sort((a,b)=>a.a-b.a)[0],most=ops.map(o=>({o,n:evs(o).length})).sort((a,b)=>b.n-a.n)[0];
+  const longest=all.slice().sort((a,b)=>(b.e-b.s)-(a.e-a.s))[0];
+  const sens=S.map(s=>({s,a:d3.mean(P,p=>p.per.find(q=>q.s===s).a)})).sort((a,b)=>b.a-a.a)[0];
+  const hrs=d3.sum(ops,o=>d3.max(D.ops[o].t)+d3.max(D.ops[o].tn))/60;
+  const card=(x,y,lab,big,col,sub,go)=>{const c=g.append('g').attr('transform',`translate(${x},${y})`).style('cursor',go?'pointer':null);if(go)c.on('click',()=>{if(!busy)level1(go,true)});
+    c.append('rect').attr('width',176).attr('height',104).attr('rx',14).attr('fill','#fff').attr('stroke',css('--line')).attr('stroke-width',1.2);
+    c.append('rect').attr('x',0).attr('y',14).attr('width',4).attr('height',76).attr('rx',2).attr('fill',col);
+    c.append('text').attr('x',18).attr('y',26).style('font-size','12px').style('font-weight',700).style('fill',css('--ink3')).text(lab);
+    c.append('text').attr('x',18).attr('y',64).style('font-size','32px').style('font-weight',800).style('fill',col).text(big);
+    c.append('text').attr('x',18).attr('y',88).style('font-size','11.5px').style('font-weight',700).style('fill',css('--ink2')).text(sub)};
+  const yo=(H0-3*104-2*28)/2;
+  card(-188,yo,'Recorded data',Math.round(hrs)+' h',css('--ink'),`${ops.length*2+1} runs · 11 sensors`);
+  card(-188,yo+132,'Confirmed faults',all.length,cat('transient'),`${all.filter(e=>e.cat==='transient').length} transient · ${all.filter(e=>e.cat!=='transient').length} longer-lasting`);
+  card(-188,yo+264,'Longest fault',Math.round(longest.e-longest.s)+' min',cat(longest.cat),`${longest.op} ${longest.sid} · ${longest.cat}`,longest.op);
+  card(1212,yo,'Most disturbed run',worst.o,css('--anom'),`off normal ${Math.round(worst.a*100)}% of time`,worst.o);
+  card(1212,yo+132,'Calmest run',calm.o,css('--norm'),`off normal only ${Math.round(calm.a*100)}%`,calm.o);
+  card(1212,yo+264,'Most affected sensor',sens.s,tcol(sens.s),`${PLANT[sens.s]} · ${Math.round(sens.a*100)}%`);
+}
+function clockPos(i){const cols=3,cw=VW/cols,ch=(H0-6)/2,face=FACE+38;return{x:cw*(i%cols)+cw/2,y:ch*Math.floor(i/cols)+ch/2+4,k:Math.max(.6,Math.min(1.8,(ch-6)/(2*face),(cw-14)/(2*face)))}}
 
 
 function wrapText(g,x,y,txt,w,fs,opt={}){const words=txt.split(' ');let line='',yy=y,n=0;const t=()=>g.append('text').attr('x',x).attr('y',yy).style('font-size',fs+'px').style('fill',opt.fill||css('--ink2')).style('font-weight',opt.fw||400);
@@ -220,7 +276,7 @@ function sideHead(g,x0,y,t,sub){g.append('text').attr('x',x0).attr('y',y).style(
   g.append('text').attr('x',x0).attr('y',y+17).style('font-size','10.5px').style('fill',css('--ink3')).text(sub)}
 function sideCats(x0,y0){const g=svg.append('g').attr('class','side'),all=Object.keys(D.ops).flatMap(o=>evs(o)),cof=e=>CATS.includes(e.cat)?e.cat:'unconfirmed';
   sideHead(g,x0,y0,all.length+' recorded faults','by type');
-  const cnt=CATS.map(c=>({c,n:all.filter(e=>cof(e)===c).length})),mx=d3.max(cnt,d=>d.n);
+  const cnt=CATS.map(c=>({c,n:all.filter(e=>cof(e)===c).length})).filter(d=>d.n>0),mx=d3.max(cnt,d=>d.n);
   cnt.forEach((d,i)=>{const y=y0+STOP+i*SROW;
     g.append('text').attr('x',x0).attr('y',y+10).style('font-size','12.5px').style('fill',css('--ink2')).text(d.c);
     g.append('rect').attr('x',x0+82).attr('y',y+1).attr('height',10).attr('rx',2).attr('fill',cat(d.c)).attr('opacity',d.c==='permanent'?.6:1).attr('width',Math.max(2,d.n/mx*40));
@@ -263,12 +319,12 @@ function level0(intro){
     if(intro)g.attr('opacity',0).transition().delay(i*90).duration(400).attr('opacity',1);
   });
   H0drawn=H0;const k=svg.append('g').attr('transform',`translate(${VW-120},${H0-30})`).attr('opacity',.9);
-  k.append('text').attr('text-anchor','middle').style('font-size','11.5px').text('↻ time runs clockwise from 12');
-  {const yo=90+(H0-700)/2;sideCats(-150,yo);sideSens(1203,yo);}
+
 }
 
 /* ---------- level 1: one run ---------- */
 function level1(op,fromGrid){
+  setTM(op);
   stopReplay(true);hideTip();busy=true;
   const done=()=>{busy=false};
   const prev=state.level;state={level:1,op,ev:null,sensor:null};crumbs();
@@ -285,28 +341,132 @@ function level1(op,fromGrid){
     drawClock(g.append('g'),op);g.attr('opacity',0).transition().duration(400).attr('opacity',1).on('end',()=>{decorate(g,op);done()});
   }
 }
+const MODE='A';
 function decorate(g,op){
-  const inner=g.select('g'),k=BIG.k;
+  setTM(op);
+  const inner=g.select('g'),k=BIG.k,R=D.ops[op],X=(t,r)=>{const [x,y]=pol(t,r);return[BIG.x+x*k,BIG.y+y*k]};
   inner.selectAll('path.ev').classed('hit',true)
-    .on('pointerenter',function(){d3.select(this).transition().duration(150).attr('opacity',1).attr('transform','scale(1.025)')})
-    .on('pointerleave',function(e,d){d3.select(this).transition().duration(150).attr('opacity',d.cat==='permanent'?.5:1).attr('transform',null);hideTip()})
-    .on('pointermove',(e,d)=>{const top=S.map(s=>[s,react(op,d,s)]).sort((a,b)=>b[1]-a[1]).slice(0,2);showTip(`<b>${d.sid}</b> <span class="m">${d.cat}</span><br>${d.s.toFixed(0)}–${d.e.toFixed(0)} min<br><span class="m">${d.p.slice(0,90)}</span><br>▲ ${top.map(x=>x[0]).join(', ')}`,e)})
-    .on('click',(e,d)=>{if(!busy)level2(d,true)});
-  inner.select('.oplabel').transition().duration(300).style('font-size','9px').attr('y',3);inner.selectAll('.sublabel').transition().duration(300).attr('opacity',0);
+    .on('pointerenter',function(){d3.select(this).attr('opacity',1)})
+    .on('pointerleave',function(e,d){d3.select(this).attr('opacity',d.cat==='permanent'?.5:1);hideTip()})
+    .on('click',(e,d)=>{if(!busy){hideTip();faultPanel(svg.select('g.deco'),d.op,d)}})
+    .on('pointermove',(e,d)=>showTip(`<b>${d.sid}</b> <span class="m">${d.cat}</span><br>${d.s.toFixed(0)}–${d.e.toFixed(0)} min · lasted ${Math.max(1,Math.round(d.e-d.s))} min<br>${d.p==='No description'?'<span class="m">no description (unconfirmed)</span>':d.p.slice(0,120)}${d.sens.length?'<br><span class="m">sensors: '+d.sens.join(', ')+'</span>':''}`,e));
+  /* threshold rings */
+  inner.selectAll('.evlab').style('font-size',(13/k)+'px');inner.selectAll('.ovax text').each(function(){this.style.fontSize=(parseFloat(this.style.fontSize)*1.35/k)+'px'});
   const lab=svg.append('g').attr('class','deco').attr('opacity',0);
-  for(let m=0;m<TM;m+=30){const [x,y]=pol(m,R0-17);lab.append('text').attr('class','mlab').attr('x',BIG.x+x*k).attr('y',BIG.y+y*k+4).attr('text-anchor','middle').style('font-size','11.5px').style('fill',css('--ink3')).text(m)}
-  lab.append('text').attr('class','mlab').attr('x',BIG.x).attr('y',BIG.y+60).attr('text-anchor','middle').style('font-size','11.5px').style('fill',css('--ink3')).text('min');
-  const list=inner.selectAll('path.ev').data();
-  list.filter(e=>e.cat!=='permanent'&&e.cls==='ConfirmedAnomaly').forEach(e=>{const mid=(e.s+e.e)/2,r=(ARC0+e.row*AROW+AROW+7)*k,[x,y]=pol(mid,r/k*1);
-    lab.append('text').attr('x',BIG.x+x*k).attr('y',BIG.y+y*k+4).attr('text-anchor',Math.sin(ang(mid))>0.15?'start':Math.sin(ang(mid))<-0.15?'end':'middle').style('font-size','12.5px').style('font-weight',600).style('fill',css('--ink')).text(e.sid)});
-  const leg=lab.append('g').attr('transform',`translate(40,${VH-80})`);
-  leg.append('path').attr('d','M0,40 L0,22 C10,10 18,30 28,8 L40,0 L52,26 L64,40 Z').attr('fill',heatGrad('lgh',0,VH-40,0,VH-80));
-  leg.append('text').attr('x',72).attr('y',24).style('font-size','12px').style('font-weight',700).style('fill',css('--anom')).text('outer spikes = anomalous run');
-  leg.append('rect').attr('x',0).attr('y',-22).attr('width',64).attr('height',8).attr('rx',3).attr('fill',css('--norm'));
-  leg.append('text').attr('x',72).attr('y',-14).style('font-size','12px').style('font-weight',700).style('fill',css('--norm')).text('inner green ring = normal run');
-  panel(lab,op,inner);
-  buildReplay(lab,op,inner);
+  const fl=evs(op),f0=fl.find(e=>e.cat==='transient')||fl[0];if(f0)faultPanel(lab,op,f0);
+  clockHand(lab,op);
+
   lab.transition().duration(400).attr('opacity',1);
+}
+function thrPanel(lab,op){
+  lab.selectAll('g.thr').remove();
+  const g=lab.append('g').attr('class','thr'),R=D.ops[op],po=pctOut(op),rows=po.per.slice().sort((a,b)=>b.a-a.a),tEnd=d3.max(R.t);
+  const x0=690,xa=x0+56,x1=1140,y0=112,H=48,X=d3.scaleLinear([0,tEnd],[xa,x1]);
+  g.append('text').attr('x',x0).attr('y',86).style('font-size','15px').style('font-weight',800).style('fill',css('--ink')).text('Every sensor vs its normal range');
+  g.append('text').attr('x',x0).attr('y',103).style('font-size','11px').html(`<tspan fill="${css('--norm')}" font-weight="700">▬ green band = normal range (1st–99th percentile of normal run)</tspan><tspan fill="${css('--anom')}" font-weight="700">   ▬ red = outside</tspan>`);
+  evs(op).filter(e=>e.cat!=='permanent').flatMap(e=>(e.eps&&e.eps.length?e.eps:[[e.s,e.e]]).map(([s0,e0])=>({...e,s:s0,e:e0}))).forEach(e=>g.append('rect').attr('x',X(e.s)).attr('width',Math.max(1.5,X(e.e)-X(e.s))).attr('y',y0).attr('height',rows.length*H).attr('fill',cat(e.cat)).attr('opacity',.08));
+  rows.forEach((d,r)=>{const s=d.s,b=R.band[s],yt=y0+r*H+4,yb=y0+(r+1)*H-4,row=g.append('g');
+    const va=R.t.map((t,i)=>({t,v:R.raw[s][i]})).filter(p=>p.v!=null),vn=R.tn.map((t,i)=>({t,v:R.rawn[s][i]})).filter(p=>p.v!=null&&p.t<=tEnd);
+    let ex=d3.extent(va.concat(vn).map(p=>p.v).concat(b));const pad=(ex[1]-ex[0])*.08||1;ex=[ex[0]-pad,ex[1]+pad];
+    const Y=d3.scaleLinear(ex,[yb,yt]),ln=d3.line().x(p=>X(p.t)).y(p=>Y(p.v)),cl=v=>Math.max(b[0],Math.min(b[1],v));
+    row.append('rect').attr('x',xa).attr('width',x1-xa).attr('y',Y(b[1])).attr('height',Math.max(1,Y(b[0])-Y(b[1]))).attr('fill',css('--norm')).attr('opacity',.16);
+    row.append('path').attr('d',ln(vn)).attr('fill','none').attr('stroke',css('--norm')).attr('stroke-width',1.4).attr('opacity',.9);
+    row.append('path').attr('d',d3.area().x(p=>X(p.t)).y0(p=>Y(cl(p.v))).y1(p=>Y(p.v))(va)).attr('fill',css('--anom')).attr('opacity',.25);
+    row.append('path').attr('d',ln(va)).attr('fill','none').attr('stroke',css('--anom')).attr('stroke-width',1.2);
+    row.append('line').attr('x1',xa).attr('x2',x1).attr('y1',yb+4).attr('y2',yb+4).attr('stroke',css('--line'));
+    row.append('rect').attr('x',x0).attr('y',yt+4).attr('width',3).attr('height',H-16).attr('rx',1.5).attr('fill',tcol(s));
+    row.append('text').attr('x',x0+7).attr('y',yt+15).style('font-size','11.5px').style('font-weight',800).style('fill',css('--ink')).text(s);
+    row.append('text').attr('x',x0+7).attr('y',yt+29).style('font-size','11px').style('font-weight',800).style('fill',d.a>.1?css('--anom'):css('--ink3')).text(Math.round(d.a*100)+'%');
+    row.append('rect').attr('x',x0).attr('width',x1-x0).attr('y',yt-4).attr('height',H).attr('fill','transparent')
+      .on('pointermove',ev=>showTip(`<b>${s}</b> · ${PLANT[s]}<br><span style="color:${css('--norm')}">normal range ${b[0]} – ${b[1]}</span><br>outside: <span style="color:${css('--norm')}">normal run ${Math.round(d.n*100)}%</span> · <span style="color:${css('--anom')}">anomalous run ${Math.round(d.a*100)}%</span>`,ev)).on('pointerleave',hideTip)});
+  g.append('g').attr('class','axis').attr('transform',`translate(0,${y0+rows.length*H})`).call(d3.axisBottom(X).ticks(6).tickFormat(d=>d+' min'));
+}
+let HX=null,HT=null;
+function moveCursor(){if(!HX||HT==null)return;const on=HT>=HX.dom[0]&&HT<=HX.dom[1];HX.line.style('display',on?null:'none').attr('x1',HX.X(HT)).attr('x2',HX.X(HT))}
+function clockHand(lab,op){
+  HT=null;const R=D.ops[op],k=BIG.k,tEnd=d3.max(R.t),rIn=(R0-2)*k,rOut=(FACE+2)*k,toXY=(t,r)=>{const a=ang(t);return[BIG.x+Math.sin(a)*r,BIG.y-Math.cos(a)*r]};
+  const g=lab.append('g').attr('class','hand').style('display','none');
+  const hit=svg.select('g.clock').style('cursor','grab');
+  const hand=g.append('line').attr('stroke',css('--ink')).attr('stroke-width',2.5).attr('stroke-linecap','round').style('pointer-events','none');
+  const knob=g.append('circle').attr('r',8).attr('fill',css('--ink')).attr('stroke','#fff').attr('stroke-width',2).style('pointer-events','none');
+  const box=g.append('g').style('pointer-events','none'),bg=box.append('rect').attr('rx',8).attr('fill',css('--ink')).attr('opacity',.92),t1=box.append('text').style('font-size','13px').style('font-weight',800).style('fill','#fff'),t2=box.append('text').style('font-size','11.5px').style('font-weight',700).style('fill','#fff');
+  const set=t=>{t=Math.max(0,Math.min(tEnd,t));HT=t;const i=Math.min(R.t.length-1,d3.bisectLeft(R.t,t));
+    let n=0,c=0;S.forEach(s=>{const v=R.raw[s]&&R.raw[s][i];if(v!=null){c++;if(v<R.band[s][0]||v>R.band[s][1])n++}});
+    const act=evs(op).filter(e=>(e.eps&&e.eps.length?e.eps:[[e.s,e.e]]).some(([a,b])=>t>=a-.5&&t<=b+.5));
+    const [x1,y1]=toXY(t,rIn),[x2,y2]=toXY(t,rOut);hand.attr('x1',x1).attr('y1',y1).attr('x2',x2).attr('y2',y2);knob.attr('cx',x2).attr('cy',y2);
+    t1.text(`${Math.round(t)} min`);t2.text(`${n} of ${c} sensors off${act.length?' · '+act.map(e=>e.sid).join(', ')+' active':''}`);
+    const w=Math.max(t1.node().getComputedTextLength(),t2.node().getComputedTextLength())+20,right=Math.sin(ang(t))>=0,bx=right?x2-16-w:x2+16,by=y2-21;
+    bg.attr('x',bx).attr('y',by).attr('width',w).attr('height',42);t1.attr('x',bx+10).attr('y',by+17);t2.attr('x',bx+10).attr('y',by+33);
+    g.style('display',null);moveCursor()};
+  const fromEv=ev=>{const [px,py]=d3.pointer(ev,svg.node());let a=Math.atan2(px-BIG.x,-(py-BIG.y));if(a<0)a+=TAU;return a/TAU*TM};
+  hit.call(d3.drag().filter(ev=>!(ev.target.classList&&ev.target.classList.contains('ev'))).on('start',ev=>{hit.style('cursor','grabbing');set(fromEv(ev.sourceEvent))}).on('drag',ev=>set(fromEv(ev.sourceEvent))).on('end',()=>hit.style('cursor','grab')));
+}
+function faultPanel(lab,op,e){
+  lab.selectAll('g.thr').remove();
+  svg.selectAll('path.ev').attr('stroke',d=>d.op===op&&d.i===e.i?css('--ink'):null).attr('stroke-width',d=>d.op===op&&d.i===e.i?1.5:0).attr('vector-effect','non-scaling-stroke');
+  const g=lab.append('g').attr('class','thr'),R=D.ops[op],tEnd=d3.max(R.t),x0=690,xa=x0+96,x1=1160;
+  const dom=e.cat==='transient'?[Math.max(0,e.s-15),Math.min(tEnd,e.e+15)]:[0,tEnd],X=d3.scaleLinear(dom,[xa,x1]);
+  const [i0,i1]=rng(R.t,dom[0],dom[1]),[j0,j1]=rng(R.tn,dom[0],dom[1]);
+  /* fault chips */
+  evs(op).forEach((f,n)=>{const on=f.i===e.i,cx=x0+n*58,c=g.append('g').style('cursor','pointer').on('click',()=>faultPanel(lab,op,f));
+    c.append('rect').attr('x',cx).attr('y',78).attr('width',52).attr('height',20).attr('rx',10).attr('fill',on?cat(f.cat):'#fff').attr('stroke',cat(f.cat));
+    c.append('text').attr('x',cx+26).attr('y',92).attr('text-anchor','middle').style('font-size','11.5px').style('font-weight',800).style('fill',on?'#fff':cat(f.cat)).text(f.sid)});
+  g.append('text').attr('x',x0).attr('y',122).style('font-size','14px').style('font-weight',800).style('fill',cat(e.cat)).text(`${e.sid} · ${e.cat} · ${Math.round(e.s)}–${Math.round(e.e)} min`);
+  g.append('text').attr('x',x0).attr('y',139).style('font-size','11.5px').style('fill',css('--ink2')).text(shortP(e.p));
+  g.append('text').attr('x',x0).attr('y',158).style('font-size','11px').html(`<tspan font-weight="800" fill="${css('--ink')}">Threshold:</tspan><tspan fill="${css('--norm')}" font-weight="700"> green band = normal range (1st–99th percentile of normal run)</tspan><tspan fill="${css('--anom')}" font-weight="700"> · red = outside</tspan>`);
+  /* fault period */
+  const eps=(e.eps&&e.eps.length?e.eps:[[e.s,e.e]]).filter(([a,b])=>b>=dom[0]&&a<=dom[1]);
+  const y0=172,H=72,rows=S.filter(s=>R.raw[s]).map(s=>{const b=R.band[s],v=R.raw[s].slice(i0,i1+1).filter(x=>x!=null);return{s,f:v.filter(x=>x<b[0]||x>b[1]).length/Math.max(1,v.length)}}).sort((a,b)=>b.f-a.f).slice(0,6);
+  eps.forEach(([a,b])=>g.append('rect').attr('x',X(Math.max(a,dom[0]))).attr('width',Math.max(1.5,X(Math.min(b,dom[1]))-X(Math.max(a,dom[0])))).attr('y',y0).attr('height',rows.length*H).attr('fill',cat(e.cat)).attr('opacity',.1));
+  rows.forEach((d,r)=>{const s=d.s,b=R.band[s],yt=y0+r*H+6,yb=y0+(r+1)*H-6,row=g.append('g');
+    const va=R.t.slice(i0,i1+1).map((t,k)=>({t,v:R.raw[s][i0+k]})).filter(p=>p.v!=null),vn=R.tn.slice(j0,j1+1).map((t,k)=>({t,v:R.rawn[s][j0+k]})).filter(p=>p.v!=null);
+    let ex=d3.extent(va.concat(vn).map(p=>p.v).concat(b));const pad=(ex[1]-ex[0])*.1||1;ex=[ex[0]-pad,ex[1]+pad];
+    const Y=d3.scaleLinear(ex,[yb,yt]),ln=d3.line().x(p=>X(p.t)).y(p=>Y(p.v)),isO=p=>p.v<b[0]||p.v>b[1];
+    row.append('rect').attr('x',xa).attr('width',x1-xa).attr('y',Y(b[1])).attr('height',Math.max(1,Y(b[0])-Y(b[1]))).attr('fill',css('--norm')).attr('opacity',.15);
+    [b[0],b[1]].forEach(v=>row.append('line').attr('x1',xa).attr('x2',x1).attr('y1',Y(v)).attr('y2',Y(v)).attr('stroke',css('--norm')).attr('stroke-dasharray','2 3').attr('stroke-opacity',.7));
+    if(vn.length)row.append('path').attr('d',ln(vn)).attr('fill','none').attr('stroke',css('--norm')).attr('stroke-width',2);
+    row.append('path').attr('d',ln(va)).attr('fill','none').attr('stroke',css('--ink2')).attr('stroke-width',1.3);
+    const segs=[];let cur=null;va.forEach((p,k)=>{if(isO(p)){if(!cur){cur=k?[va[k-1]]:[];segs.push(cur)}cur.push(p)}else if(cur){cur.push(p);cur=null}});
+    segs.forEach(sg=>row.append('path').attr('d',ln(sg)).attr('fill','none').attr('stroke',css('--anom')).attr('stroke-width',2.6).attr('stroke-linecap','round'));
+    row.append('line').attr('x1',x0).attr('x2',x1).attr('y1',yb+6).attr('y2',yb+6).attr('stroke',css('--line'));
+    row.append('rect').attr('x',x0).attr('y',yt+10).attr('width',3).attr('height',H-32).attr('rx',1.5).attr('fill',tcol(s));
+    row.append('text').attr('x',x0+8).attr('y',yt+24).style('font-size','12.5px').style('font-weight',800).style('fill',css('--ink')).text(s);
+    row.append('text').attr('x',x0+8).attr('y',yt+38).style('font-size','10px').style('fill',css('--ink3')).text(PLANT[s]);
+    row.append('text').attr('x',x0+8).attr('y',yt+54).style('font-size','11px').style('font-weight',800).style('fill',d.f>.05?css('--anom'):css('--ink3')).text(Math.round(d.f*100)+'% outside')});
+  const ya=y0+rows.length*H;HX={X,dom,y0,y1:ya,line:g.append('line').attr('y1',y0).attr('y2',ya).attr('stroke',css('--ink')).attr('stroke-width',1.5).attr('stroke-dasharray','4 3').style('display','none').style('pointer-events','none')};if(HT!=null)HX.set&&0;moveCursor();
+  g.append('g').attr('class','axis').attr('transform',`translate(0,${ya})`).call(d3.axisBottom(X).ticks(6).tickFormat(d=>d+' min'));
+  const lg=g.append('g').attr('transform',`translate(${x0},${ya+44})`);
+  [[0,'--norm','normal',2],[80,'--ink2','anomalous',1.3],[180,'--anom','outside range',2.6]].forEach(([x,c,t,w])=>{lg.append('line').attr('x1',x).attr('x2',x+20).attr('y1',-4).attr('y2',-4).attr('stroke',css(c)).attr('stroke-width',w);lg.append('text').attr('x',x+26).attr('y',0).style('font-size','11.5px').style('font-weight',700).style('fill',css(c)).text(t)});
+  const bt=g.append('g').style('cursor','pointer').on('click',()=>{if(!busy){hideTip();level2(e,true)}});
+  bt.append('rect').attr('x',x1-118).attr('y',ya+28).attr('width',118).attr('height',24).attr('rx',12).attr('fill',css('--ink'));
+  bt.append('text').attr('x',x1-59).attr('y',ya+44).attr('text-anchor','middle').style('font-size','12px').style('font-weight',800).style('fill','#fff').text('Open full view ↗');
+}
+function howTo(g,x0,y0,W,two){
+  g.append('text').attr('x',x0).attr('y',y0).style('font-size','14px').style('font-weight',800).style('fill',css('--ink')).text('How to read this clock');
+  const items=[
+   [(x,y)=>g.append('rect').attr('x',x).attr('y',y-4).attr('width',22).attr('height',7).attr('rx',3).attr('fill',css('--norm')),'Green ring: normal run','The calm reference run of the same process.',css('--norm')],
+   [(x,y)=>g.append('path').attr('d',`M${x},${y+6} L${x+5},${y-5} L${x+9},${y+1} L${x+14},${y-9} L${x+22},${y+6}Z`).attr('fill',heatGrad('kh',0,y+6,0,y-9)),'Flames: sudden change','How sharply the sensors jumped in the anomalous run. Drawn only above the threshold: 1× = the biggest jump in the normal run (dashed red ring).',css('--anom')],
+   [(x,y)=>CATS.slice(0,3).forEach((c,i)=>g.append('rect').attr('x',x+(i%2)*12).attr('y',y-6+Math.floor(i/2)*7).attr('width',10).attr('height',4).attr('rx',2).attr('fill',cat(c)).attr('opacity',c==='permanent'?.5:1)),'Outer arcs: recorded faults','Blue transient, orange recurrent, green permanent. Arc length = how long it lasted.'],
+   [(x,y)=>{g.append('text').attr('x',x).attr('y',y+5).style('font-size','11px').style('font-weight',800).style('fill',css('--norm')).text('2');g.append('text').attr('x',x+9).attr('y',y+5).style('font-size','11px').style('font-weight',800).style('fill',css('--anom')).text('39')},'Center: time outside normal range','Normal range = middle 98% of the normal run (below its 1st or above its 99th percentile counts as outside).'],
+   [(x,y)=>g.append('text').attr('x',x+3).attr('y',y+6).style('font-size','16px').style('fill',css('--ink2')).text('↻'),'Time','0 min at 12 o’clock, running clockwise.']];
+  let y=y0+28;
+  if(two){const cw=(W-20)/2;let yc=[y,y];items.forEach((it,i)=>{const c=i<3?0:1,xx=x0+c*(cw+20);it[0](xx,yc[c]);g.append('text').attr('x',xx+30).attr('y',yc[c]+4).style('font-size','12px').style('font-weight',800).style('fill',it[3]||css('--ink')).text(it[1]);yc[c]=wrapText(g,xx+30,yc[c]+19,it[2],cw-30,10.5)+8});return}
+  items.forEach(it=>{it[0](x0,y);g.append('text').attr('x',x0+30).attr('y',y+4).style('font-size','12.5px').style('font-weight',800).style('fill',it[3]||css('--ink')).text(it[1]);y=wrapText(g,x0+30,y+20,it[2],W-30,11)+10});
+}
+function sensorChart(g,op){
+  const po=pctOut(op),PR=po.per.slice().sort((a,b)=>b.a-a.a),x0=720,x1=1150,y0=52,h=25,xs=d3.scaleLinear([0,1],[x0+120,x1-70]);
+  g.append('text').attr('x',x0).attr('y',y0).style('font-size','14px').style('font-weight',800).style('fill',css('--ink')).text('Time outside the normal range, per sensor');
+  g.append('text').attr('x',x0).attr('y',y0+17).style('font-size','11px').style('fill',css('--ink3')).text('normal range = middle 98% of the normal run');
+  [0,.5,1].forEach(v=>{g.append('line').attr('x1',xs(v)).attr('x2',xs(v)).attr('y1',y0+28).attr('y2',y0+32+PR.length*h).attr('stroke',css('--line'));g.append('text').attr('x',xs(v)).attr('y',y0+44+PR.length*h).attr('text-anchor','middle').style('font-size','10.5px').style('fill',css('--ink3')).text(v*100+'%')});
+  PR.forEach((d,i)=>{const y=y0+34+i*h,r=g.append('g').on('pointermove',ev=>showTip(`<b>${d.s}</b> · ${PLANT[d.s]}<br><span style="color:${css('--norm')}">normal run ${(d.n*100).toFixed(1)}%</span> · <span style="color:${css('--anom')}">anomalous run ${(d.a*100).toFixed(1)}%</span><br><span class="m">normal range ${D.ops[op].band[d.s][0]} – ${D.ops[op].band[d.s][1]}</span>`,ev)).on('pointerleave',hideTip);
+    r.append('rect').attr('x',x0).attr('y',y-2).attr('width',x1-x0).attr('height',h-2).attr('fill','transparent');
+    r.append('rect').attr('x',x0).attr('y',y+2).attr('width',3).attr('height',14).attr('rx',1.5).attr('fill',tcol(d.s));
+    r.append('text').attr('x',x0+8).attr('y',y+9).style('font-size','12px').style('font-weight',700).style('fill',css('--ink')).text(d.s);
+    r.append('text').attr('x',x0+8).attr('y',y+20).style('font-size','9.5px').style('fill',css('--ink3')).text(PLANT[d.s]);
+    r.append('rect').attr('x',xs(0)).attr('y',y+1).attr('height',6).attr('rx',2).attr('fill',css('--norm')).attr('width',0).transition().delay(i*30).duration(500).attr('width',Math.max(3,xs(d.n)-xs(0)));
+    r.append('rect').attr('x',xs(0)).attr('y',y+9).attr('height',9).attr('rx',2).attr('fill',css('--anom')).attr('width',0).transition().delay(120+i*30).duration(500).attr('width',Math.max(3,xs(d.a)-xs(0)));
+    r.append('text').attr('x',x1).attr('y',y+15).attr('text-anchor','end').style('font-size','11.5px').html(`<tspan fill="${css('--norm')}" font-weight="700">${Math.round(d.n*100)}%</tspan><tspan fill="${css('--ink3')}"> → </tspan><tspan fill="${css('--anom')}" font-weight="800">${Math.round(d.a*100)}%</tspan>`)});
+  return y0+44+PR.length*h;
 }
 function title(g,x,y,txt){if(state.op)g.append('rect').attr('x',x-10).attr('y',y-11).attr('width',4).attr('height',14).attr('rx',2).attr('fill',opc(state.op));g.append('text').attr('x',x).attr('y',y).style('font-size','13px').style('font-weight',700).style('fill',css('--ink')).text(txt)}
 function hlArc(inner,key){inner.selectAll('path.ev').transition().duration(150).attr('opacity',d=>key==null?(d.cat==='permanent'?.5:1):(d.op+d.i===key?1:.15))}
@@ -367,11 +527,12 @@ function panel(lab,op,inner){
 /* ---------- level 2: one event, unrolled ---------- */
 const L2={x0:150,x1:1110,bandY:120,bandH:62,rowY:220,rowH:72,nRows:6};
 function level2(e,unroll){
+  setTM(e.op);
   stopReplay(true);hideTip();busy=true;
   const op=e.op,R=D.ops[op];state={level:2,op,ev:e,sensor:null};crumbs();
   const tEnd=d3.max(R.t),dom=e.cat==='permanent'?[0,tEnd]:[Math.max(0,e.s-15),Math.min(tEnd,e.e+15)];
   const X=d3.scaleLinear(dom,[L2.x0,L2.x1]);
-  const [i0,i1]=rng(R.t,dom[0],dom[1]),ts=R.t.slice(i0,i1+1),us=UN[op].slice(i0,i1+1);
+  const [i0,i1]=rng(R.t,dom[0],dom[1]),ts=R.t.slice(i0,i1+1),us=FR[op].slice(i0,i1+1).map(f=>f*UMAX);
   const k=BIG.k;
   const polTop=(t,u)=>{const [x,y]=pol(t,rU(u));return[BIG.x+x*k,BIG.y+y*k]};
   const polBase=t=>{const [x,y]=pol(t,R0);return[BIG.x+x*k,BIG.y+y*k]};
@@ -385,7 +546,7 @@ function level2(e,unroll){
   const fromClock=unroll&&!svg.select('g.clock').empty();
   if(fromClock){svg.selectAll('g.deco').transition().duration(300).attr('opacity',0).remove();svg.selectAll('g.clock').transition().delay(500).duration(700).attr('opacity',0).remove()}else svg.selectAll('*').interrupt().remove();
   const stage=svg.append('g').attr('class','stage');
-  const band=stage.append('path').attr('class','keep').attr('fill',heatGrad('bh',0,L2.bandY+L2.bandH,0,L2.bandY));
+  const band=stage.append('path').attr('class','keep').attr('fill',css('--anom')).attr('fill-opacity',.55);
   const earc=stage.append('path').attr('class','keep').attr('fill',cat(e.cat));
   const T=fromClock?1100:500;
   if(fromClock){band.attr('d',bandPath(0));earc.attr('d',arcPath(0));
@@ -396,10 +557,8 @@ function level2(e,unroll){
     busy=false;
     const ax=stage.append('g').attr('class','axis keep').attr('transform',`translate(0,${L2.bandY+L2.bandH})`).call(d3.axisBottom(X).ticks(8).tickFormat(d=>d+' min')).attr('opacity',0);
     ax.transition().duration(300).attr('opacity',1);
-    stage.append('line').attr('class','keep').attr('x1',L2.x0).attr('x2',L2.x1).attr('y1',L2.bandY+L2.bandH-L2.bandH/UMAX).attr('y2',L2.bandY+L2.bandH-L2.bandH/UMAX).attr('stroke',css('--ink3')).attr('stroke-dasharray','3 3');
-    stage.append('text').attr('class','keep').attr('x',L2.x0-12).attr('y',L2.bandY+L2.bandH-6).attr('text-anchor','end').style('font-size','12px').text('unrest');
-    {const [k0,k1]=rng(R.tn,dom[0],dom[1]),nt=R.tn.slice(k0,k1+1).map((t,i)=>({t,v:UNN[op][k0+i]}));
-     if(nt.length>1&&R.tn[k0]>=dom[0]-1)stage.append('path').attr('class','keep').attr('d',d3.line().x(d=>X(d.t)).y(d=>L2.bandY+L2.bandH-Math.min(UMAX,d.v)/UMAX*L2.bandH).curve(d3.curveMonotoneX)(nt)).attr('fill','none').attr('stroke',css('--norm')).attr('stroke-width',2.4).attr('opacity',0).transition().duration(500).attr('opacity',1);}
+    band.transition().duration(300).attr('opacity',0).remove();
+    stage.append('text').attr('class','keep').attr('x',L2.x0).attr('y',L2.bandY+40).style('font-size','12.5px').html(`<tspan font-weight="800" fill="${css('--ink')}">Threshold: </tspan><tspan fill="${css('--norm')}" font-weight="700">green band = normal range, 1st–99th percentile of the normal run</tspan><tspan fill="${css('--anom')}" font-weight="700"> · red = outside it</tspan>`);
     stage.append('text').attr('class','keep').attr('x',L2.x0-12).attr('y',L2.bandY-8).attr('text-anchor','end').style('font-weight',700).style('fill',cat(e.cat)).text(e.sid);
     stage.append('text').attr('class','keep').attr('x',(X(ea)+X(eb))/2).attr('y',L2.bandY-24).attr('text-anchor','middle').style('font-size','12.5px').style('fill',css('--ink2')).text(shortP(e.p));
     const ranked=S.map(s=>({s,v:react(op,e,s),ann:e.sens.includes(s)})).sort((a,b)=>b.v-a.v).slice(0,L2.nRows);
@@ -422,9 +581,6 @@ function level2(e,unroll){
       [bd[0],bd[1]].forEach(v=>g.append('line').attr('x1',L2.x0).attr('x2',L2.x1).attr('y1',Y(v)).attr('y2',Y(v)).attr('stroke',css('--norm')).attr('stroke-opacity',.6).attr('stroke-width',.9).attr('stroke-dasharray','2 3'));
       g.append('rect').attr('x',L2.x0-8).attr('width',3).attr('y',y0+8).attr('height',L2.rowH-16).attr('rx',1.5).attr('fill',tc);
       const out=ts.map((t,i)=>({t,v:va[i]})).filter(q=>q.v!=null),frac=out.filter(q=>q.v<bd[0]||q.v>bd[1]).length/Math.max(1,out.length);
-      g.append('text').attr('x',L2.x1+40).attr('y',y0+L2.rowH-4).attr('text-anchor','middle').style('font-size','10.5px').style('fill',frac>.05?css('--crit'):css('--ink3')).text(Math.round(frac*100)+'% out');
-      g.append('circle').attr('cx',L2.x1+40).attr('cy',y0+L2.rowH/2).attr('r',0).attr('fill',heat(d.v)).transition().delay(300+r*80).duration(500).ease(d3.easeBackOut).attr('r',8+Math.min(5,d.v)*3.2);
-      g.append('text').attr('x',L2.x1+40).attr('y',y0+L2.rowH/2+4).attr('text-anchor','middle').style('font-size','12px').style('font-weight',700).style('fill',d.v>1.6?'#fff':css('--ink')).text(d.v.toFixed(1));
       const ln=d3.line().x(p=>X(p.t)).y(p=>Y(p.v));
       const np=R.tn.slice(j0,j1+1).map((t,i)=>({t,v:vn[i]})).filter(p=>p.v!=null);
       if(np.length)g.append('path').attr('d',ln(np)).attr('fill','none').attr('stroke',css('--norm')).attr('stroke-width',2.6).attr('stroke-linejoin','round').attr('opacity',.85);
@@ -444,17 +600,16 @@ function level2(e,unroll){
       const t=X.invert(px),i=Math.min(R.t.length-1,d3.bisectLeft(R.t,t));cross.attr('x1',X(R.t[i])).attr('x2',X(R.t[i])).style('display',null);
       showTip(`<b>${R.t[i].toFixed(1)} min</b><table><tr class="m"><td></td><td>anomalous</td><td>normal</td><td>ideal</td><td></td></tr>${ranked.map(d=>{const v=R.raw[d.s][i],b=R.band[d.s],o=v!=null&&(v<b[0]||v>b[1]),jn=d3.bisectLeft(R.tn,R.t[i]),vn=jn<R.tn.length&&Math.abs(R.tn[jn]-R.t[i])<1?R.rawn[d.s][jn]:null;return`<tr><td><b>${d.s}</b></td><td style="color:${o?css('--crit'):css('--ink')}">${v??'–'}</td><td style="color:${css('--norm')}">${vn??'–'}</td><td class="m">${b[0]}–${b[1]}</td><td style="color:${o?css('--crit'):css('--c-permanent')}">${o?(v>b[1]?'▲ high':'▼ low'):'✓'}</td></tr>`}).join('')}</table>`,ev)});
     const lg=stage.append('g').attr('transform',`translate(${L2.x0},${yTop+H+12})`);
-    [[0,'band','ideal range (98% of normal run)'],[255,'norm','normal run (same minute)'],[470,'anom','anomalous run'],[610,'out','anomalous, outside ideal']].forEach(([xx,k,lb])=>{
+    [[0,'band','normal range (threshold)'],[255,'norm','normal run (same minute)'],[470,'anom','anomalous run'],[610,'out','anomalous, outside normal range']].forEach(([xx,k,lb])=>{
       if(k==='band')lg.append('rect').attr('x',xx).attr('width',22).attr('height',12).attr('fill',css('--norm')).attr('opacity',.2).attr('stroke',css('--norm')).attr('stroke-dasharray','2 3');
       else if(k==='out'){lg.append('rect').attr('x',xx).attr('y',0).attr('width',22).attr('height',12).attr('fill',css('--anom')).attr('opacity',.22);lg.append('line').attr('x1',xx).attr('x2',xx+22).attr('y1',2).attr('y2',2).attr('stroke',css('--anom')).attr('stroke-width',2.8)}
       else lg.append('line').attr('x1',xx).attr('x2',xx+22).attr('y1',6).attr('y2',6).attr('stroke',css(k==='norm'?'--norm':'--ink2')).attr('stroke-width',k==='norm'?2.6:1.6);
       lg.append('text').attr('x',xx+30).attr('y',10).style('font-size','12.5px').style('font-weight',k==='band'?400:700).style('fill',css(k==='norm'?'--norm':k==='out'?'--anom':'--ink2')).text(lb)});
-    stage.append('text').attr('x',L2.x1+40).attr('y',yTop-8).attr('text-anchor','middle').style('font-size','11.5px').style('fill',css('--ink3')).text('score');
   }
 }
 let PX=null,RP=null,RT=null,storyOn=false;
 let paused=false,repWasOn=false;
-function setBtns(){
+function setBtns(){d3.select('#storyBtn').style('display','none');return;
   let lab='▶ Play',on=false;
   if(storyOn){lab=paused?'▶ Resume':'❚❚ Pause';on=!paused}
   else if(RT){lab='❚❚ Pause';on=true}
@@ -500,18 +655,12 @@ const wait=ms=>new Promise(res=>{let left=ms,last=performance.now();const tick=(
 async function story(){
   storyOn=true;paused=false;setBtns();
   const ok=()=>storyOn,ops=Object.keys(D.ops);
-  const nev=d3.sum(ops,o=>evs(o).length);
-  level0(true);caption(`${ops.length} runs · ${nev} annotated anomalies · one clock each`);await wait(3800);if(!ok())return;
-  caption('Green = normal run · red = anomalous run · bars = time outside the ideal range');await wait(3800);if(!ok())return;
+  level0(true);caption(`${ops.length} runs of the same process · green = normal run · red = anomalous run`);await wait(4200);if(!ok())return;
+  caption('Red line moves outward when more sensors leave their normal range · arcs = recorded faults');await wait(4200);if(!ok())return;
   for(const op of ops){
     if(state.level!==0){level0(false);await wait(900);if(!ok())return;}
-    level1(op,true);const p=pctOut(op);caption(`${op} · normal ${Math.round(p.n*100)}% vs anomalous ${Math.round(p.a*100)}% out of ideal`);await wait(1900);if(!ok())return;
-    startReplay(18);await wait(18600);if(!ok())return;
-    const cand=svg.selectAll('path.ev').data().filter(d=>d.cat!=='permanent');
-    const best=cand.map(d=>({d,v:d3.max(S,s=>react(op,d,s))})).sort((a,b)=>(b.d.cls==='ConfirmedAnomaly')-(a.d.cls==='ConfirmedAnomaly')||b.v-a.v)[0];
-    if(best){const e=best.d;{const sp=shortP(e.p).replace(/…$/,'');caption(`${e.sid} · ${sp.length>52?sp.slice(0,sp.lastIndexOf(' ',52))+' …':sp}`)}level2(e,true);await wait(4600);if(!ok())return;
-      const top=S.map(s=>[s,react(op,e,s)]).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
-      caption(top.length?`Reacting: ${top.join(', ')}`:'No sudden reaction: compare levels to the normal run');await wait(3600);if(!ok())return;}
+    level1(op,true);const p=pctOut(op),n=evs(op).length;
+    caption(`${op} · ${n} recorded fault${n===1?'':'s'} · outside the normal range: normal ${Math.round(p.n*100)}% vs anomalous ${Math.round(p.a*100)}%`);await wait(5200);if(!ok())return;
   }
   caption('Your turn: click any clock');level0(false);await wait(3200);endStory();
 }
@@ -522,8 +671,9 @@ function playRun(){
 function pauseStory(){if(!storyOn||paused)return;paused=true;repWasOn=!!RT;if(RT){RT.stop();RT=null}caption.held=d3.select('#cap').text();setBtns()}
 function resumeStory(){if(!storyOn||!paused)return;paused=false;if(repWasOn&&RP)startReplay(null);setBtns()}
 function endStory(){storyOn=false;paused=false;if(RT){RT.stop();RT=null}if(RP)RP.set(0);caption(null);setBtns()}
-d3.select('#storyBtn').on('click',()=>{if(storyOn){paused?resumeStory():pauseStory();return}if(state.level===1&&RP){playRun();return}story()});
+d3.select('#storyBtn').on('click',()=>{if(storyOn){paused?resumeStory():pauseStory();return}story()});
 d3.select('#stopBtn').on('click',()=>endStory());
+svg.on('click.back',ev=>{if(state.level===1&&!busy&&(ev.target===svg.node()))level0()});
 svg.on('pointerdown.story',ev=>{if(storyOn&&ev.isTrusted)endStory()});
 d3.select('#crumbs').on('pointerdown.story',()=>{if(storyOn)endStory()});
 function np0(R,dom){return d3.max(R.tn)>dom[0]}
@@ -545,8 +695,8 @@ function fitView(){
     }
     avail=Math.max(320,Math.floor(avail));
     const W=sw.parentElement.clientWidth;
-    if(state.level===0){H0=Math.max(700,Math.min(880,Math.floor(avail*1520/W)));sw.style.height=Math.min(avail,Math.floor(W*H0/1520))+'px';
-      d3.select('#v').attr('viewBox',`-160 0 1520 ${H0}`);d3.select('#bg').attr('viewBox',`-160 ${-(H0-700)/2} 1520 ${H0}`);
+    if(state.level===0){H0=Math.max(700,Math.min(880,Math.floor(avail*1200/W)));sw.style.height=Math.min(avail,Math.floor(W*H0/1200))+'px';
+      d3.select('#v').attr('viewBox',`0 0 1200 ${H0}`);
       if(Math.abs(H0-H0drawn)>8&&!busy&&!storyOn&&D&&!svg.select('g.clock').empty())setTimeout(()=>{if(state.level===0&&!busy&&!storyOn)level0(false)},0);}
     else sw.style.height=Math.min(avail,Math.floor(W*700/1200))+'px';
     if(fe){const hh=Math.ceil(document.querySelector('.wrap').getBoundingClientRect().bottom+(window.scrollY||0))+4;fe.style.height=hh+'px';fe.setAttribute('height',hh)}
